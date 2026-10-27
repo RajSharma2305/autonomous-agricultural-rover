@@ -1,0 +1,29 @@
+
+# Python virtual environments
+**/.venv/
+**/.venv-*/
+
+# Python cache
+**/__pycache__/
+*.py[cod]
+
+# Model weights
+*.pt
+*.pth
+*.onnx
+
+# YOLO training outputs
+runs/
+**/runs/
+wandb/
+
+# Dataset files
+datasets/*
+!datasets/README.md
+perception/weed_dataset/
+
+# Test image
+bus.jpg
+
+# Secrets
+.env
