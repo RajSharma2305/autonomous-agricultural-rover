@@ -1,10 +1,9 @@
-
 from ultralytics import YOLO
 from pathlib import Path
 
 # Project paths
 PROJECT_DIR = Path(__file__).resolve().parent.parent
-DATASET_YAML = PROJECT_DIR / "datasets" / "weed_dataset" / "data.yaml"
+DATASET_YAML = Path(__file__).resolve().parent / "weed_dataset" / "data.yaml"
 OUTPUT_DIR = PROJECT_DIR / "runs"
 
 # Model configuration
@@ -32,7 +31,8 @@ def main():
         data=str(DATASET_YAML),
         epochs=EPOCHS,
         imgsz=IMAGE_SIZE,
-        batch=BATCH_SIZE,
+        batch=8,
+        device=0,
         project=str(OUTPUT_DIR),
         name="weed_detection",
         exist_ok=True,
