@@ -1,0 +1,350 @@
+#VRML_SIM R2025a utf8
+
+WorldInfo {
+  basicTimeStep 32
+  gravity 0 -9.81 0
+}
+
+Viewpoint {
+  orientation 1 0 0 -1.5708
+  position 0 12 0
+  near 0.1
+  far 100
+}
+
+Background {
+  skyColor [0.65 0.82 0.96]
+}
+
+DirectionalLight {
+  direction -0.4 -1 -0.3
+  intensity 1
+  castShadows TRUE
+}
+
+# ============================================================
+# SOIL FIELD
+# ============================================================
+
+Solid {
+  translation 0 -0.1 0
+  name "Soil_Field"
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.24 0.15 0.08
+        roughness 1
+      }
+      geometry Box {
+        size 10 0.2 8
+      }
+    }
+  ]
+  boundingObject Box {
+    size 10 0.2 8
+  }
+  locked TRUE
+}
+
+# ============================================================
+# CROPS: SIX ROWS, TEN PLANTS PER ROW
+# ============================================================
+
+DEF CROP Shape {
+  appearance PBRAppearance {
+    baseColor 0.04 0.35 0.04
+    roughness 0.9
+  }
+  geometry Box {
+    size 0.18 0.22 0.18
+  }
+}
+
+# Row 1
+Transform { translation -4 0.13 -3 children [ USE CROP ] }
+Transform { translation -3.1 0.13 -3 children [ USE CROP ] }
+Transform { translation -2.2 0.13 -3 children [ USE CROP ] }
+Transform { translation -1.3 0.13 -3 children [ USE CROP ] }
+Transform { translation -0.4 0.13 -3 children [ USE CROP ] }
+Transform { translation 0.5 0.13 -3 children [ USE CROP ] }
+Transform { translation 1.4 0.13 -3 children [ USE CROP ] }
+Transform { translation 2.3 0.13 -3 children [ USE CROP ] }
+Transform { translation 3.2 0.13 -3 children [ USE CROP ] }
+Transform { translation 4.1 0.13 -3 children [ USE CROP ] }
+
+# Row 2
+Transform { translation -4 0.13 -1.8 children [ USE CROP ] }
+Transform { translation -3.1 0.13 -1.8 children [ USE CROP ] }
+Transform { translation -2.2 0.13 -1.8 children [ USE CROP ] }
+Transform { translation -1.3 0.13 -1.8 children [ USE CROP ] }
+Transform { translation -0.4 0.13 -1.8 children [ USE CROP ] }
+Transform { translation 0.5 0.13 -1.8 children [ USE CROP ] }
+Transform { translation 1.4 0.13 -1.8 children [ USE CROP ] }
+Transform { translation 2.3 0.13 -1.8 children [ USE CROP ] }
+Transform { translation 3.2 0.13 -1.8 children [ USE CROP ] }
+Transform { translation 4.1 0.13 -1.8 children [ USE CROP ] }
+
+# Row 3
+Transform { translation -4 0.13 -0.6 children [ USE CROP ] }
+Transform { translation -3.1 0.13 -0.6 children [ USE CROP ] }
+Transform { translation -2.2 0.13 -0.6 children [ USE CROP ] }
+Transform { translation -1.3 0.13 -0.6 children [ USE CROP ] }
+Transform { translation -0.4 0.13 -0.6 children [ USE CROP ] }
+Transform { translation 0.5 0.13 -0.6 children [ USE CROP ] }
+Transform { translation 1.4 0.13 -0.6 children [ USE CROP ] }
+Transform { translation 2.3 0.13 -0.6 children [ USE CROP ] }
+Transform { translation 3.2 0.13 -0.6 children [ USE CROP ] }
+Transform { translation 4.1 0.13 -0.6 children [ USE CROP ] }
+
+# Row 4
+Transform { translation -4 0.13 0.6 children [ USE CROP ] }
+Transform { translation -3.1 0.13 0.6 children [ USE CROP ] }
+Transform { translation -2.2 0.13 0.6 children [ USE CROP ] }
+Transform { translation -1.3 0.13 0.6 children [ USE CROP ] }
+Transform { translation -0.4 0.13 0.6 children [ USE CROP ] }
+Transform { translation 0.5 0.13 0.6 children [ USE CROP ] }
+Transform { translation 1.4 0.13 0.6 children [ USE CROP ] }
+Transform { translation 2.3 0.13 0.6 children [ USE CROP ] }
+Transform { translation 3.2 0.13 0.6 children [ USE CROP ] }
+Transform { translation 4.1 0.13 0.6 children [ USE CROP ] }
+
+# Row 5
+Transform { translation -4 0.13 1.8 children [ USE CROP ] }
+Transform { translation -3.1 0.13 1.8 children [ USE CROP ] }
+Transform { translation -2.2 0.13 1.8 children [ USE CROP ] }
+Transform { translation -1.3 0.13 1.8 children [ USE CROP ] }
+Transform { translation -0.4 0.13 1.8 children [ USE CROP ] }
+Transform { translation 0.5 0.13 1.8 children [ USE CROP ] }
+Transform { translation 1.4 0.13 1.8 children [ USE CROP ] }
+Transform { translation 2.3 0.13 1.8 children [ USE CROP ] }
+Transform { translation 3.2 0.13 1.8 children [ USE CROP ] }
+Transform { translation 4.1 0.13 1.8 children [ USE CROP ] }
+
+# Row 6
+Transform { translation -4 0.13 3 children [ USE CROP ] }
+Transform { translation -3.1 0.13 3 children [ USE CROP ] }
+Transform { translation -2.2 0.13 3 children [ USE CROP ] }
+Transform { translation -1.3 0.13 3 children [ USE CROP ] }
+Transform { translation -0.4 0.13 3 children [ USE CROP ] }
+Transform { translation 0.5 0.13 3 children [ USE CROP ] }
+Transform { translation 1.4 0.13 3 children [ USE CROP ] }
+Transform { translation 2.3 0.13 3 children [ USE CROP ] }
+Transform { translation 3.2 0.13 3 children [ USE CROP ] }
+Transform { translation 4.1 0.13 3 children [ USE CROP ] }
+
+# ============================================================
+# OBSTACLE
+# ============================================================
+
+Solid {
+  translation 0 0.20 0
+  name "Field_Obstacle"
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.65 0.03 0.03
+        roughness 0.8
+      }
+      geometry Box {
+        size 0.45 0.4 0.45
+      }
+    }
+  ]
+  boundingObject Box {
+    size 0.45 0.4 0.45
+  }
+  physics Physics {
+    mass 2
+  }
+}
+
+# ============================================================
+# AGRICULTURAL ROVER
+# ============================================================
+
+Robot {
+  translation -4 0.24 3.3
+  rotation 0 1 0 0
+  name "Agricultural_Rover"
+  controller "agricultural_rover"
+
+  children [
+    # GPS device
+    GPS {
+      name "rover_gps"
+    }
+
+    # Rover chassis
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.15 0.25 0.32
+        roughness 0.7
+      }
+      geometry Box {
+        size 0.65 0.18 0.45
+      }
+    }
+
+    # Front-left wheel
+    HingeJoint {
+      jointParameters HingeJointParameters {
+        anchor -0.20 -0.04 0.25
+        axis 0 0 1
+      }
+      device [
+        RotationalMotor {
+          name "front_left_wheel"
+          maxVelocity 3
+          maxTorque 15
+        }
+      ]
+      endPoint Solid {
+        name "front_left_wheel_link"
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.06 0.06 0.06
+            }
+            geometry Cylinder {
+              radius 0.12
+              height 0.08
+            }
+          }
+        ]
+        boundingObject Cylinder {
+          radius 0.12
+          height 0.08
+        }
+        physics Physics {
+          mass 0.25
+        }
+      }
+    }
+
+    # Front-right wheel
+    HingeJoint {
+      jointParameters HingeJointParameters {
+        anchor -0.20 -0.04 -0.25
+        axis 0 0 1
+      }
+      device [
+        RotationalMotor {
+          name "front_right_wheel"
+          maxVelocity 3
+          maxTorque 15
+        }
+      ]
+      endPoint Solid {
+        name "front_right_wheel_link"
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.06 0.06 0.06
+            }
+            geometry Cylinder {
+              radius 0.12
+              height 0.08
+            }
+          }
+        ]
+        boundingObject Cylinder {
+          radius 0.12
+          height 0.08
+        }
+        physics Physics {
+          mass 0.25
+        }
+      }
+    }
+
+    # Rear-left wheel
+    HingeJoint {
+      jointParameters HingeJointParameters {
+        anchor 0.20 -0.04 0.25
+        axis 0 0 1
+      }
+      device [
+        RotationalMotor {
+          name "rear_left_wheel"
+          maxVelocity 3
+          maxTorque 15
+        }
+      ]
+      endPoint Solid {
+        name "rear_left_wheel_link"
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.06 0.06 0.06
+            }
+            geometry Cylinder {
+              radius 0.12
+              height 0.08
+            }
+          }
+        ]
+        boundingObject Cylinder {
+          radius 0.12
+          height 0.08
+        }
+        physics Physics {
+          mass 0.25
+        }
+      }
+    }
+
+    # Rear-right wheel
+    HingeJoint {
+      jointParameters HingeJointParameters {
+        anchor 0.20 -0.04 -0.25
+        axis 0 0 1
+      }
+      device [
+        RotationalMotor {
+          name "rear_right_wheel"
+          maxVelocity 3
+          maxTorque 15
+        }
+      ]
+      endPoint Solid {
+        name "rear_right_wheel_link"
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.06 0.06 0.06
+            }
+            geometry Cylinder {
+              radius 0.12
+              height 0.08
+            }
+          }
+        ]
+        boundingObject Cylinder {
+          radius 0.12
+          height 0.08
+        }
+        physics Physics {
+          mass 0.25
+        }
+      }
+    }
+
+    # Forward-facing camera
+    Camera {
+      translation 0.32 0.04 0
+      rotation 0 1 0 1.5708
+      name "weed_camera"
+      fieldOfView 1
+      width 320
+      height 240
+    }
+  ]
+
+  boundingObject Box {
+    size 0.65 0.18 0.45
+  }
+
+  physics Physics {
+    mass 5
+  }
+}
