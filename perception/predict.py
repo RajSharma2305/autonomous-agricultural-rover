@@ -1,55 +1,46 @@
 
-from pathlib import Path
-import argparse
 from ultralytics import YOLO
+from pathlib import Path
 
-PROJECT_DIR = Path(__file__).resolve().parent.parent
-DEFAULT_WEIGHTS = PROJECT_DIR / "yolo26n.pt"
+# Load your trained YOLO model
+MODEL_PATH = (
+    "runs/weed_detection/maize_weed_yolo/weights/best.pt"
+)
 
+# Image to test
+IMAGE_PATH = (
+    "perception/weed_dataset/maize_dataset/data/"
+    "Langsenkamp_210722_bonirob_color_03679.png"
+)
 
-def main():
-    parser = argparse.ArgumentParser(
-        description="Run YOLO weed detection on an image or video."
-    )
-    parser.add_argument(
-        "--source",
-        required=True,
-        help="Path to an image, video, or folder of images."
-    )
-    parser.add_argument(
-        "--weights",
-        default=str(DEFAULT_WEIGHTS),
-        help="Path to YOLO model weights."
-    )
-    parser.add_argument(
-        "--conf",
-        type=float,
-        default=0.25,
-        help="Minimum detection confidence."
-    )
-    args = parser.parse_args()
+# Load model
+model = YOLO(MODEL_PATH)
 
-    model_path = Path(args.weights)
-    if not model_path.exists():
-        raise FileNotFoundError(
-            f"Model weights not found: {model_path}"
+# Run detection
+results = model.predict(
+    source=IMAGE_PATH,
+    conf=0.25,
+    iou=0.45,
+    max_det=30,
+    save=True,
+    project="runs/weed_detection",
+    name="rover_demo",
+    exist_ok=True
+)
+
+# Print detected objects
+for result in results:
+    for box in result.boxes:
+        class_id = int(box.cls[0])
+        confidence = float(box.conf[0])
+        class_name = model.names[class_id]
+
+        x1, y1, x2, y2 = box.xyxy[0].tolist()
+
+        print(
+            f"{class_name}: {confidence:.2f} | "
+            f"Box: ({x1:.0f}, {y1:.0f}, "
+            f"{x2:.0f}, {y2:.0f})"
         )
 
-    model = YOLO(str(model_path))
-
-    results = model.predict(
-        source=args.source,
-        conf=args.conf,
-        device=0,
-        save=True,
-        project=str(PROJECT_DIR / "runs" / "predictions"),
-        name="weed_detection",
-        exist_ok=True
-    )
-
-    print(f"Processed {len(results)} image(s).")
-    print("Check the runs/predictions/weed_detection folder.")
-
-
-if __name__ == "__main__":
-    main()
+print("Detection completed.")
